@@ -27,11 +27,13 @@
     --radius: 0.5rem;
     --font:"Inter", sans-serif;
     --primary: #464E7E;
+    --primary2: #6072B0;
     --primary-hover: #5562A0;
     --primary-light : #E5EAF4;
     --dark : #292929;
     --light : #7C7C7C;
     --light-300:#F4F6FA;
+    --light-600:#525252;
     --border-light: #DCDCDC;
     --success: #16A34A;
     --success-light: #DCFCE7;
@@ -46,6 +48,7 @@
     --warning-light: #FEF9C3;
     --light-400: #989898;
     --light-500: #E5E5E5;
+    --light-700: #656565;
     --primary-border:#D2DBEB;
   }
   .dark {
@@ -70,7 +73,12 @@
     --ring: 212.7 26.8% 83.9%;
   }
 }
-
+.primary {
+  color: var(--primary2)!important;
+}
+.primary-bg {
+  background-color: var(--primary2)!important;
+}
 [data-slot="tooltip-content"] svg {
   transform: rotate(-45deg);
   opacity: 0;
@@ -126,6 +134,9 @@
 }
 .menu-active svg path {
   stroke: #ffffff;
+}
+.light-600 {
+  color: var(--light-600)!important;
 }
 @layer base {
   * {

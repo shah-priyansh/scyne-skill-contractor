@@ -36,7 +36,7 @@ export default function SearchInput({onSearch, delay = 500, placeholder = '', cl
                 onChange={handleChange}
                 type="text"
                 placeholder={placeholder}
-                className={`pl-10 pr-4 py-2 w-50 border-1 border-[var(--border-light)] bg-[var(--bg-light)] rounded-[12px] h-[32px] focus-visible:ring-0 ${className}`}
+                className={`pl-10 pr-4 py-2 w-50 border-1 border-light rounded-xl h-[32px] focus-visible:ring-0 bg-white ${className}`}
             />
         </>
     );

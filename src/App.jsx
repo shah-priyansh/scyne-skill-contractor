@@ -4,6 +4,8 @@ import {lazy} from "react";
 import { useSelector, useDispatch } from 'react-redux';
 import ErrorNotification from './components/ui/error-notification.jsx';
 import { dismissError, retryConnection } from './redux/error/action-reducer.js';
+import Summary from "@/pages/Summary.jsx";
+import MyTimesheets from "@/pages/MyTimesheets.jsx";
 
 const Profile = lazy(() => import('./pages/Profile'))
 const HierarchyChart = lazy(() => import('./pages/HierarchyChart'))
@@ -46,7 +48,19 @@ const routes = [
         path: '/profile',
         title: 'Profile',
         component: Profile
+    },
+
+    {
+        path: 'summary',
+        title: 'Summary',
+        component: Summary
     }
+    ,
+    {
+        path: '/my-timesheets',
+        title: 'My Timesheets',
+        component: MyTimesheets
+    },
 ]
 
 const AppRoute = ({route}) => {

@@ -82,6 +82,21 @@ const Sidebar = () => {
 
   const organizationItems = [
     {
+      id: 'summary',
+      label: 'Summary',
+      // icon: BarChart3,
+      path: '/summary',
+      isActive: location.pathname === '/summary'
+    },
+    {
+      id: 'my-timesheets',
+      label: 'My Timesheets',
+      // icon: BarChart3,
+      path: '/my-timesheets',
+      isActive: location.pathname === '/my-timesheets'
+    },
+
+    {
       id: 'skills-overview',
       label: 'Skills Overview',
       // icon: BarChart3,
@@ -137,78 +152,71 @@ const Sidebar = () => {
   )
 
   return (
-    <div className="w-64 h-full rounded-none flex flex-col bg-[var(--bg-light)]">
-      <img className='cursor-pointer' onClick={() => navigate('/profile')} src="assets/img/logo-2.png" alt="scyne logo" width={300} height={300} />
+      <div className="w-64 h-full rounded-none flex flex-col bg-white border-r-1 border-light">
 
-      <CardContent className="flex-1 p-4 space-y-2">
-        {/* My Skills Section */}
-        <div className="space-y-1">
-          {navigationItems.map((item) => (
-            <NavItem className={'flex gap-2'} key={item.id} item={item} />
-          ))}
+        <div className={'border-b-1 border-light'}>
+          <img className='cursor-pointer' onClick={() => navigate('/profile')} src="assets/img/logo-2.png"
+               alt="scyne logo" width={300} height={300}/>
         </div>
+        <CardContent className="flex-1 p-4 space-y-2">
 
-        {/* Organization Section */}
-        <div className="space-y-1">
-          <Button
-            variant="ghost"
-            className="cursor-pointer w-full justify-between px-3 py-2 h-auto font-normal text-gray-600 hover:bg-gradient-to-b hover:from-[#464E7E]/10 hover:to-[#7388BE]/10 hover:text-gray-900 transition-all duration-200 rounded-lg"
-            onClick={() => setIsOrganizationOpen(!isOrganizationOpen)}
-          >
-            <div className="flex gap-2 items-center">
-              <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M18.3346 14.8333V17.3333H1.66797V14.8333C1.66797 14.375 2.04297 14 2.5013 14H17.5013C17.9596 14 18.3346 14.375 18.3346 14.8333Z"
-                  fill="#7C7C7C" stroke="#7C7C7C" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round"
-                  strokeLinejoin="round" />
-                <path d="M5.33496 8.6665V13.4995H4.66797V8.6665H5.33496Z" fill="#7C7C7C" stroke="#7C7C7C" />
-                <path d="M8.66699 8.6665V13.4995H8V8.6665H8.66699Z" fill="#7C7C7C" stroke="#7C7C7C" />
-                <path d="M12.001 8.6665V13.4995H11.334V8.6665H12.001Z" fill="#7C7C7C" stroke="#7C7C7C" />
-                <path d="M15.335 8.6665V13.4995H14.668V8.6665H15.335Z" fill="#7C7C7C" stroke="#7C7C7C" />
-                <path
-                  d="M0.833984 17.2083H19.167C19.1971 17.2083 19.2283 17.2208 19.2539 17.2463C19.2796 17.272 19.292 17.3031 19.292 17.3333C19.292 17.3634 19.2796 17.3945 19.2539 17.4202C19.2283 17.4457 19.1971 17.4583 19.167 17.4583H0.833984C0.803837 17.4583 0.772714 17.4458 0.74707 17.4202C0.721426 17.3945 0.708984 17.3634 0.708984 17.3333C0.708984 17.3031 0.721426 17.272 0.74707 17.2463C0.772714 17.2207 0.803837 17.2083 0.833984 17.2083Z"
-                  fill="#7C7C7C" stroke="#7C7C7C" />
-                <path
-                  d="M10.0879 1.24731C10.1123 1.25119 10.1239 1.2561 10.124 1.2561L17.624 4.2561C17.6609 4.27093 17.7181 4.31213 17.7676 4.38501C17.8171 4.45796 17.835 4.52646 17.835 4.56665V7.33325C17.8349 7.51534 17.6831 7.66626 17.501 7.66626H2.50098C2.31896 7.66608 2.16804 7.51523 2.16797 7.33325V4.56665C2.16797 4.52651 2.18498 4.45786 2.23438 4.38501C2.28397 4.31197 2.34202 4.27086 2.37891 4.2561L9.87891 1.2561C9.8805 1.25558 9.89157 1.25089 9.91406 1.24731C9.93851 1.24344 9.96873 1.24147 10.001 1.24146C10.0332 1.24146 10.0634 1.24346 10.0879 1.24731ZM10.001 3.08325C9.03332 3.08343 8.25098 3.86555 8.25098 4.83325C8.25105 5.80089 9.03336 6.58308 10.001 6.58325C10.9687 6.58325 11.7509 5.801 11.751 4.83325C11.751 3.86544 10.9688 3.08325 10.001 3.08325Z"
-                  fill="#7C7C7C" stroke="#7C7C7C" />
-              </svg>
+          {/* My Skills Section */}
+          <div className="space-y-1">
+            {navigationItems.map((item) => (
+                <NavItem className={'flex gap-2'} key={item.id} item={item}/>
+            ))}
+          </div>
+
+          {/* Organization Section */}
+          <div className="space-y-1">
+            <Button
+                variant="ghost"
+                className="cursor-pointer w-full justify-between px-3 py-2 h-auto font-normal text-gray-600 hover:bg-gradient-to-b hover:from-[#464E7E]/10 hover:to-[#7388BE]/10 hover:text-gray-900 transition-all duration-200 rounded-lg"
+                onClick={() => setIsOrganizationOpen(!isOrganizationOpen)}
+            >
+              <div className="flex gap-2 items-center">
+                <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.75 2.89288C8.41855 2.8931 8.10073 3.02487 7.86636 3.25924C7.63199 3.49362 7.50022 3.81143 7.5 4.14288H12.5C12.5 3.81136 12.3683 3.49342 12.1339 3.259C11.8995 3.02458 11.5815 2.89288 11.25 2.89288H8.75ZM6.50583 3.04122C6.71179 2.62166 7.03124 2.26824 7.42792 2.02107C7.8246 1.77391 8.28262 1.64289 8.75 1.64288H11.25C11.7175 1.64273 12.1757 1.77368 12.5726 2.02085C12.9694 2.26803 13.289 2.62153 13.495 3.04122C13.9092 3.07622 14.3217 3.11788 14.7333 3.16622C15.9808 3.31038 16.875 4.38288 16.875 5.60705V16.6429C16.875 17.3059 16.6116 17.9418 16.1428 18.4107C15.6739 18.8795 15.038 19.1429 14.375 19.1429H5.625C4.96196 19.1429 4.32607 18.8795 3.85723 18.4107C3.38839 17.9418 3.125 17.3059 3.125 16.6429V5.60705C3.125 4.38205 4.01917 3.31038 5.26667 3.16538C5.6775 3.11788 6.09083 3.07705 6.50583 3.04122Z"
+                        fill="#999999"/>
+                </svg>
 
 
-              Organization
-            </div>
-            {isOrganizationOpen ? (
-              <ChevronDown className="h-4 w-4 " />
-            ) : (
-              <ChevronRight className="h-4 w-4 " />
+                Timesheets
+              </div>
+              {isOrganizationOpen ? (
+                  <ChevronDown className="h-4 w-4 "/>
+              ) : (
+                  <ChevronRight className="h-4 w-4 "/>
+              )}
+            </Button>
+
+            {isOrganizationOpen && (
+                <div className="space-y-1">
+                  {organizationItems.map((item) => (
+                      <NavItem className={'ps-10 hover-gradient hover:text-white'} key={item.id} item={item}/>
+                  ))}
+                </div>
             )}
-          </Button>
+          </div>
 
-          {isOrganizationOpen && (
-            <div className="space-y-1">
-              {organizationItems.map((item) => (
-                <NavItem className={'ps-10 hover-gradient hover:text-white'} key={item.id} item={item} />
-              ))}
-            </div>
-          )}
+          <Separator className="my-2"/>
+
+          {/* Other Items */}
+          <div className="space-y-1">
+            {otherItems.map((item) => (
+                <NavItem className={'flex gap-2'} key={item.id} item={item}/>
+            ))}
+          </div>
+        </CardContent>
+
+        {/* Footer */}
+        <div className="p-4 relative sm:relative md:fixed bottom-2 max-w-[260px]">
+          <p className="text-xs text-gray-500 text-left">
+            © All copy right reserved by scyne.com.au
+          </p>
         </div>
-
-        <Separator className="my-2" />
-
-        {/* Other Items */}
-        <div className="space-y-1">
-          {otherItems.map((item) => (
-            <NavItem className={'flex gap-2'} key={item.id} item={item} />
-          ))}
-        </div>
-      </CardContent>
-
-      {/* Footer */}
-      <div className="p-4 relative sm:relative md:fixed bottom-2 max-w-[260px]">
-        <p className="text-xs text-gray-500 text-left">
-          © All copy right reserved by scyne.com.au
-        </p>
       </div>
-    </div>
   )
 }
 

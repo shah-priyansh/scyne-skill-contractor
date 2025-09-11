@@ -30,3 +30,29 @@ export default {
     },
     plugins: [],
 }
+
+
+// rounded-xs (2px)
+// rounded-sm (4px)
+// rounded-md (6px)
+// rounded-lg (8px)
+// rounded-xl (12px)
+// rounded-2xl (16px)
+// rounded-3xl (24px)
+// rounded-4xl (32px)
+// rounded-none
+// rounded-full
+
+// text-xs (12px)
+// text-sm (14px)
+// text-base (16px)
+// text-lg (18px)
+// text-xl (20px)
+// text-2xl (24px)
+// text-3xl (30px)
+// text-4xl (36px)
+// text-5xl (48px)
+// text-6xl (60px)
+// text-7xl (72px)
+// text-8xl (96px)
+// text-9xl (128px)
