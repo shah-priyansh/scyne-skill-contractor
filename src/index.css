@@ -32,16 +32,17 @@
     --primary-light : #E5EAF4;
     --dark : #292929;
     --light : #7C7C7C;
+    --light-200 : #F2F2F2;
     --light-300:#F4F6FA;
     --light-600:#525252;
     --border-light: #DCDCDC;
-    --success: #16A34A;
+    --success: #22C55E;
     --success-light: #DCFCE7;
     --secondary: #71717A;
     --bg-light:#F8F8F8;
     --bg-light2:#EAEAEA;
-    --danger: #EF4444;
-    --danger-light: #FEE2E2;
+    --danger: #EE404C;
+    --danger-light: #FEECEE;
     --orange: #EE7321;
     --orange-light: #FDEDD7;
     --warning: #EAB308;
@@ -78,6 +79,15 @@
 }
 .primary-bg {
   background-color: var(--primary2)!important;
+}
+.danger {
+  color: var(--danger)!important;
+}
+.bg-light200 {
+  background-color: var(--light-200);
+}
+.bg-light300 {
+  background-color: var(--light-300);
 }
 [data-slot="tooltip-content"] svg {
   transform: rotate(-45deg);

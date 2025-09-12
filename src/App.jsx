@@ -6,6 +6,12 @@ import ErrorNotification from './components/ui/error-notification.jsx';
 import { dismissError, retryConnection } from './redux/error/action-reducer.js';
 import Summary from "@/pages/Summary.jsx";
 import MyTimesheets from "@/pages/MyTimesheets.jsx";
+import PendingApproval from "@/pages/PendingApproval.jsx";
+import Approvedtimesheets from "@/pages/Approvedtimesheets.jsx";
+import MyProjects from "@/pages/MyProjects.jsx";
+import MyExpenses from "@/pages/MyExpenses.jsx";
+import Dashboard from "@/pages/Dashboard.jsx";
+import MyInvoice from "@/pages/MyInvoice.jsx";
 
 const Profile = lazy(() => import('./pages/Profile'))
 const HierarchyChart = lazy(() => import('./pages/HierarchyChart'))
@@ -14,6 +20,13 @@ const Endorsement = lazy(() => import('./pages/Endorsement'))
 const SkillsCategories = lazy(() => import('./pages/SkillsCategories'))
 
 const routes = [
+
+    {
+        path: 'dashboard',
+        title: 'Dashboard',
+        component: Dashboard
+    },
+    
     {
         path: '/',
         title: 'My Skills / Profile',
@@ -60,6 +73,31 @@ const routes = [
         path: '/my-timesheets',
         title: 'My Timesheets',
         component: MyTimesheets
+    },
+    {
+        path: '/pending-approval',
+        title: 'Pending Approval',
+        component: PendingApproval
+    },
+    {
+        path: '/approved-timesheets',
+        title: 'Approved timesheets',
+        component: Approvedtimesheets
+    },
+    {
+        path: '/my-projects',
+        title: 'My Projects',
+        component: MyProjects
+    },
+    {
+        path: '/my-expenses',
+        title: 'My Expenses',
+        component: MyExpenses
+    },
+    {
+        path: '/my-invoice',
+        title: 'My Invoice',
+        component: MyInvoice
     },
 ]
 

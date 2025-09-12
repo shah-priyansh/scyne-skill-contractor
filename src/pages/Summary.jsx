@@ -200,52 +200,54 @@ export default function Summary() {
                         </div>
                     </div>
                 </div>
-                <div className={'flex items-center justify-between mb-2'}>
-                    <div
-                        className={'font-semibold text-xs sm:text-sm md:text-base flex gap-3 items-center'}>
-                        All Entries
-                    </div>
-                    <div>
-                        <div className="relative sm:block">
-                            <SearchInput
-                                placeholder="Search Projects"
-                            />
+                <div className={'grid grid-cols-1'}>
+                    <div className={'grid-cols-1'}>
+                        <div className={'flex items-center justify-between mb-2'}>
+                            <div
+                                className={'font-semibold text-xs sm:text-sm md:text-base flex gap-3 items-center'}>
+                                All Entries
+                            </div>
+                            <div>
+                                <div className="relative sm:block">
+                                    <SearchInput
+                                        placeholder="Search Projects"
+                                    />
 
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div>
-                    <div className={'bg-white rounded-xl overflow-hidden border-1 border-light'}>
-                        <Table className={''}>
-                            <TableHeader>
-                                <TableRow className={'text-sm font-semibold bg-[var(--bg-light)]'}>
-                                    <TableHead>Date</TableHead>
-                                    <TableHead>Project</TableHead>
-                                    <TableHead>Task</TableHead>
-                                    <TableHead>Hours</TableHead>
-                                    <TableHead>Status</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-
-                                {invoices.map((invoice) => (
-                                    <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'} key={invoice.invoice}>
-                                        <TableCell className="font-medium">{invoice.Date}</TableCell>
-                                        <TableCell>{invoice.Project}</TableCell>
-                                        <TableCell>{invoice.Task}</TableCell>
-                                        <TableCell>{invoice.Hours}</TableCell>
-                                        <TableCell>{invoice.Status}</TableCell>
+                    <div className={'grid-cols-1'}>
+                        <div className={'bg-white rounded-xl border-1 border-light'}>
+                            <Table className={'w-[100%] md:w-full'}>
+                                <TableHeader>
+                                    <TableRow className={'text-sm font-semibold bg-[var(--bg-light)]'}>
+                                        <TableHead>Date</TableHead>
+                                        <TableHead>Project</TableHead>
+                                        <TableHead>Task</TableHead>
+                                        <TableHead>Hours</TableHead>
+                                        <TableHead>Status</TableHead>
                                     </TableRow>
-                                ))}
+                                </TableHeader>
+                                <TableBody>
+
+                                    {invoices.map((invoice) => (
+                                        <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}
+                                                  key={invoice.invoice}>
+                                            <TableCell className="font-medium">{invoice.Date}</TableCell>
+                                            <TableCell>{invoice.Project}</TableCell>
+                                            <TableCell>{invoice.Task}</TableCell>
+                                            <TableCell>{invoice.Hours}</TableCell>
+                                            <TableCell>{invoice.Status}</TableCell>
+                                        </TableRow>
+                                    ))}
 
 
+                                </TableBody>
 
-
-                            </TableBody>
-
-                        </Table>
+                            </Table>
+                        </div>
                     </div>
-
                 </div>
             </div>
         </div>
