@@ -31,7 +31,7 @@ class ConnectionWrapper {
       // Handle session errors
       if (isSessionError(error)) {
         console.warn('Session error detected, redirecting to logout');
-        window.location.href = logoutUrl;
+        // window.location.href = logoutUrl;
         return;
       }
       
@@ -39,11 +39,11 @@ class ConnectionWrapper {
       handleApiError(error, {
         onSessionExpired: () => {
           console.warn('Session expired during query');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         },
         onUnauthorized: () => {
           console.warn('Unauthorized during query');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         }
       });
       
@@ -60,18 +60,18 @@ class ConnectionWrapper {
       
       if (isSessionError(error)) {
         console.warn('Session error detected, redirecting to logout');
-        window.location.href = logoutUrl;
+        //  window.location.href = logoutUrl;
         return;
       }
       
       handleApiError(error, {
         onSessionExpired: () => {
           console.warn('Session expired during describe');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         },
         onUnauthorized: () => {
           console.warn('Unauthorized during describe');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         }
       });
       
@@ -91,18 +91,18 @@ class ConnectionWrapper {
       
       if (isSessionError(error)) {
         console.warn('Session error detected, redirecting to logout');
-        window.location.href = logoutUrl;
+        // window.location.href = logoutUrl;
         return;
       }
       
       handleApiError(error, {
         onSessionExpired: () => {
           console.warn('Session expired during create');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         },
         onUnauthorized: () => {
           console.warn('Unauthorized during create');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         }
       });
       
@@ -122,18 +122,18 @@ class ConnectionWrapper {
       
       if (isSessionError(error)) {
         console.warn('Session error detected, redirecting to logout');
-        window.location.href = logoutUrl;
+        // window.location.href = logoutUrl;
         return;
       }
       
       handleApiError(error, {
         onSessionExpired: () => {
           console.warn('Session expired during update');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         },
         onUnauthorized: () => {
           console.warn('Unauthorized during update');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         }
       });
       
@@ -153,18 +153,18 @@ class ConnectionWrapper {
       
       if (isSessionError(error)) {
         console.warn('Session error detected, redirecting to logout');
-        window.location.href = logoutUrl;
+        // window.location.href = logoutUrl;
         return;
       }
       
       handleApiError(error, {
         onSessionExpired: () => {
           console.warn('Session expired during delete');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         },
         onUnauthorized: () => {
           console.warn('Unauthorized during delete');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         }
       });
       
@@ -184,18 +184,18 @@ class ConnectionWrapper {
       
       if (isSessionError(error)) {
         console.warn('Session error detected, redirecting to logout');
-        window.location.href = logoutUrl;
+        // window.location.href = logoutUrl;
         return;
       }
       
       handleApiError(error, {
         onSessionExpired: () => {
           console.warn('Session expired during retrieve');
-          window.location.href = logoutUrl;
+          // window.location.href = logoutUrl;
         },
         onUnauthorized: () => {
           console.warn('Unauthorized during retrieve');
-          window.location.href = logoutUrl;
+          //  window.location.href = logoutUrl;
         }
       });
       

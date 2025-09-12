@@ -180,6 +180,8 @@ export default function Summary() {
                             </div>
                             <div className={'p-4 sm:p-4 md:px-5 md:py-3 h-full'}>
 
+                                <div className={'flex flex-col gap-2'}></div>
+
                             </div>
                         </div>
                     </div>
