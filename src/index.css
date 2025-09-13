@@ -83,6 +83,9 @@
 .danger {
   color: var(--danger)!important;
 }
+.light-text {
+  color: var(--secondary);
+}
 .bg-light200 {
   background-color: var(--light-200);
 }

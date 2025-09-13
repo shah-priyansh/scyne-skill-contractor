@@ -50,6 +50,26 @@ const invoices = [
         ),
     }
 ]
+import { PieChart, Pie, Cell, ResponsiveContainer,BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts"
+import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card.jsx";
+
+const data = [
+    { name: "Submitted", value: 75 },
+    { name: "Draft", value: 25 },
+]
+
+
+const COLORS = ["#6072B0", "#E5EAF4"] // indigo + light gray
+
+
+
+const data3 = [
+    { name: "Project 1", hours: 4 },
+    { name: "Project 2", hours: 5 },
+    { name: "Project 3", hours: 1.5 },
+    { name: "Project 4", hours: 7.5 },
+    { name: "Project 5", hours: 5.2 },
+]
 
 export default function Summary() {
     return (
@@ -63,20 +83,20 @@ export default function Summary() {
                             <Tabs defaultValue="account">
                                 <TabsList className={'bg-[#F8F8F8] p-2 h-auto rounded-md'}>
                                     <TabsTrigger
-                                        value="account"
+                                        value="weekly-view"
                                         className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
                                     >
                                         Weekly View
                                     </TabsTrigger>
                                     <TabsTrigger
-                                        value="password"
+                                        value="monthly-view"
                                         className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
                                     >
                                         Monthly View
                                     </TabsTrigger>
                                 </TabsList>
-                                <TabsContent value="account">Make changes to your account here.</TabsContent>
-                                <TabsContent value="password">Change your password here.</TabsContent>
+                                {/*<TabsContent value="account">Make changes to your account here.</TabsContent>*/}
+                                {/*<TabsContent value="password">Change your password here.</TabsContent>*/}
                             </Tabs>
                         </div>
                     </div>
@@ -170,8 +190,8 @@ export default function Summary() {
                     </div>
                 </div>
                 <div className={'grid grid-cols-2 gap-3 mb-4'}>
-                    <div className={'col-span-2 sm:col-span-2 md:col-span-1 xl:col-span-1'}>
-                        <div className={'card bg-white flex flex-col border-1 border-light rounded-[16px]'}>
+                    <div className={'col-span-2 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
+                        <div className={'card bg-white flex flex-col border-1 border-light rounded-[16px] h-full'}>
                             <div
                                 className={'card-header p-4 sm:p-4 md:px-5 md:py-4 flex justify-between'}>
                                 <div className={'font-semibold text-xs sm:text-sm md:text-base flex gap-3 items-center'}>
@@ -179,14 +199,67 @@ export default function Summary() {
                                 </div>
                             </div>
                             <div className={'p-4 sm:p-4 md:px-5 md:py-3 h-full'}>
+                                <ResponsiveContainer width="100%" height={250}>
+                                    <PieChart>
+                                        <Pie
+                                            data={data}
+                                            dataKey="value"
+                                            nameKey="name"
+                                            cx="50%"
+                                            cy="50%"
+                                            innerRadius={65}
+                                            outerRadius={120}
+                                            paddingAngle={0}
+                                            label={({ cx, cy, midAngle, innerRadius, outerRadius, value }) => {
+                                                const RADIAN = Math.PI / 180
+                                                const radius = innerRadius + (outerRadius - innerRadius) / 2
+                                                const x = cx + radius * Math.cos(-midAngle * RADIAN)
+                                                const y = cy + radius * Math.sin(-midAngle * RADIAN)
 
-                                <div className={'flex flex-col gap-2'}></div>
+                                                return (
+                                                    <text
+                                                        x={x}
+                                                        y={y}
+                                                        fill="#111827"
+                                                        textAnchor="middle"
+                                                        dominantBaseline="central"
+                                                        fontSize={12}
+                                                        fontWeight="400"
+                                                    >
+                                                        {`${value}%`}
+                                                    </text>
+                                                )
+                                            }}
+                                            labelLine={false}
+                                        >
+                                            {data.map((entry, index) => (
+                                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                            ))}
+                                        </Pie>
+                                    </PieChart>
+                                </ResponsiveContainer>
+
+                                {/* Custom Legend */}
+                                <div className="flex justify-center items-center gap-6 mt-4 text-sm">
+                                    <div className="flex items-center gap-1">
+                                        <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: COLORS[0] }}></span>
+                                        <span className="text-xs">Submitted:</span>
+                                        <span className="font-semibold">{data[0].value}%</span>
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                        <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: COLORS[1] }}></span>
+                                        <span className="text-xs">Draft:</span>
+                                        <span className="font-semibold">{data[1].value}%</span>
+                                    </div>
+                                </div>
+
+
 
                             </div>
                         </div>
                     </div>
-                    <div className={'col-span-2 sm:col-span-2 md:col-span-1 xl:col-span-1'}>
-                        <div className={'card bg-white flex flex-col border-1 border-light rounded-[16px]'}>
+                    <div className={'col-span-2 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
+                        <div className={'card bg-white flex flex-col border-1 border-light rounded-[16px] h-full'}>
                             <div
                                 className={'card-header p-4 sm:p-4 md:px-5 md:py-4 flex justify-between'}>
                                 <div
@@ -195,7 +268,15 @@ export default function Summary() {
                                 </div>
                             </div>
                             <div className={'p-4 sm:p-4 md:px-5 md:py-3 h-full'}>
-
+                                <ResponsiveContainer width="100%" height={280}>
+                                    <BarChart data={data3} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                                        <XAxis tick={{ fontSize: 12, fill: "#6B7280" }} dataKey="name" />
+                                        <YAxis tick={{ fontSize: 12, fill: "#6B7280" }} />
+                                        <Tooltip />
+                                        <Bar barSize={60}  dataKey="hours" fill="#6072B0" radius={[10, 10, 0, 0]} />
+                                    </BarChart>
+                                </ResponsiveContainer>
                             </div>
                         </div>
                     </div>

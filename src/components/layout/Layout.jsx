@@ -18,7 +18,7 @@ const Layout = ({ children, title }) => {
         </SheetContent>
       </Sheet>
 
-      <div className="flex-1 flex flex-col">
+      <div className="flex flex-col w-full">
           <div className={'bg-white border-gray-200'}>
               <Header
                   title={title}

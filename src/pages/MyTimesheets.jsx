@@ -2,6 +2,10 @@ import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.jsx";
+
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Info } from "lucide-react"
+
 import SearchInput from "@/components/SearchInput.jsx";
 import {Search} from "lucide-react";
 import {Input} from "@/components/ui/input.jsx";
@@ -37,28 +41,95 @@ export default function MyTimesheets() {
                     <div className={'flex flex-col gap-3'}>
                         <div className={'text-base sm:text-base md:text-xl font-bold'}>My Timesheets</div>
 
-                        <div className="flex flex-wrap gap-3 items-center justify-between mb-3">
-                            <div className="overflow-auto">
-                                <Tabs defaultValue="account">
-                                    <TabsList className={'bg-[#F8F8F8] p-2 h-auto rounded-md'}>
-                                        <TabsTrigger
-                                            value="account"
-                                            className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
-                                        >
-                                            Weekly View
-                                        </TabsTrigger>
-                                        <TabsTrigger
-                                            value="password"
-                                            className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
-                                        >
-                                            Monthly View
-                                        </TabsTrigger>
-                                    </TabsList>
-                                    <TabsContent value="account">Make changes to your account here.</TabsContent>
-                                    <TabsContent value="password">Change your password here.</TabsContent>
-                                </Tabs>
+                        <div className={'flex justify-between gap-1'}>
+                            <div className="flex flex-wrap gap-3 items-center justify-between mb-3">
+                                <div className="overflow-auto">
+                                    <Tabs defaultValue="weekly-view">
+                                        <TabsList className={'bg-[#F8F8F8] p-2 h-auto rounded-md'}>
+                                            <TabsTrigger
+                                                value="weekly-view"
+                                                className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
+                                            >
+                                                Weekly View
+                                            </TabsTrigger>
+                                            <TabsTrigger
+                                                value="monthly-view"
+                                                className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
+                                            >
+                                                Monthly View
+                                            </TabsTrigger>
+                                        </TabsList>
+                                        {/*<TabsContent value="account">Make changes to your account here.</TabsContent>*/}
+                                        {/*<TabsContent value="password">Change your password here.</TabsContent>*/}
+                                    </Tabs>
+                                </div>
+                            </div>
+                            <div>
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <button className="p-2 rounded-full hover:bg-muted cursor-pointer">
+                                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M11.25 11.5L11.291 11.48C11.4192 11.4159 11.5631 11.39 11.7057 11.4052C11.8482 11.4203 11.9834 11.4761 12.0952 11.5657C12.2071 11.6554 12.2909 11.7752 12.3368 11.911C12.3826 12.0468 12.3886 12.1929 12.354 12.332L11.646 15.168C11.6111 15.3072 11.6169 15.4534 11.6627 15.5894C11.7084 15.7254 11.7922 15.8454 11.9041 15.9352C12.016 16.025 12.1513 16.0808 12.294 16.096C12.4367 16.1112 12.5807 16.0852 12.709 16.021L12.75 16M21 12.25C21 13.4319 20.7672 14.6022 20.3149 15.6942C19.8626 16.7861 19.1997 17.7782 18.364 18.614C17.5282 19.4497 16.5361 20.1126 15.4442 20.5649C14.3522 21.0172 13.1819 21.25 12 21.25C10.8181 21.25 9.64778 21.0172 8.55585 20.5649C7.46392 20.1126 6.47177 19.4497 5.63604 18.614C4.80031 17.7782 4.13738 16.7861 3.68508 15.6942C3.23279 14.6022 3 13.4319 3 12.25C3 9.86305 3.94821 7.57387 5.63604 5.88604C7.32387 4.19821 9.61305 3.25 12 3.25C14.3869 3.25 16.6761 4.19821 18.364 5.88604C20.0518 7.57387 21 9.86305 21 12.25ZM12 8.5H12.008V8.508H12V8.5Z"
+                                                        stroke="black" stroke-opacity="0.6" stroke-width="1.5"
+                                                        stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </button>
+                                        </TooltipTrigger>
+                                        <TooltipContent className="max-w-sm bg-[#2A292C] rounded-xl shadow-xl p-0">
+                                            <div className={'p-4 border-b border-1 border-[#3F3E41]'}>
+                                                <h4 className="font-semibold text-sm text-white">Timesheet Status
+                                                    Key</h4>
+                                            </div>
+
+                                            <div className={'grid gap-2 p-4'}>
+                                                <div className="space-y-2 text-sm">
+                                                    <div
+                                                        className="flex items-center gap-2 text-xs bg-[#F3F4F6] py-2 px-3 rounded-md">
+                                              <span className="font-bold">
+                                                Draft
+                                              </span>
+                                                        <span
+                                                            className={'text-[var(--light-700)]'}>Can edit and resubmit</span>
+                                                    </div>
+                                                </div>
+                                                <div className="space-y-2 text-sm">
+                                                    <div
+                                                        className="flex items-center gap-2 text-xs bg-[#DBEAFE] py-2 px-3 rounded-md">
+                                              <span className="font-bold">
+                                                Submitted
+                                              </span>
+                                                        <span
+                                                            className={'text-[var(--light-700)]'}>Can edit (resets to draft)</span>
+                                                    </div>
+                                                </div>
+                                                <div className="space-y-2 text-sm">
+                                                    <div
+                                                        className="flex items-center gap-2 text-xs bg-[#DCFCE7] py-2 px-3 rounded-md">
+                                              <span className="font-bold">
+                                                Approved
+                                              </span>
+                                                        <span
+                                                            className={'text-[var(--light-700)]'}>Ready for invoicing</span>
+                                                    </div>
+                                                </div>
+                                                <p className="text-sm  mt-1 text-white">
+                                                    Click on any time entry to edit, delete, or add more entries for
+                                                    that
+                                                    day and project. Editing submitted entries will reset them to draft
+                                                    status.
+                                                </p>
+                                            </div>
+
+
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </TooltipProvider>
                             </div>
                         </div>
+
 
                         <div className={'flex items-center justify-between'}>
                             <div className={'flex flex-wrap gap-3 items-center'}>

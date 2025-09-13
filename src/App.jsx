@@ -12,6 +12,7 @@ import MyProjects from "@/pages/MyProjects.jsx";
 import MyExpenses from "@/pages/MyExpenses.jsx";
 import Dashboard from "@/pages/Dashboard.jsx";
 import MyInvoice from "@/pages/MyInvoice.jsx";
+import MyProfile from "@/pages/MyProfile.jsx";
 
 const Profile = lazy(() => import('./pages/Profile'))
 const HierarchyChart = lazy(() => import('./pages/HierarchyChart'))
@@ -22,7 +23,7 @@ const SkillsCategories = lazy(() => import('./pages/SkillsCategories'))
 const routes = [
 
     {
-        path: 'dashboard',
+        path: '/',
         title: 'Dashboard',
         component: Dashboard
     },
@@ -98,6 +99,11 @@ const routes = [
         path: '/my-invoice',
         title: 'My Invoice',
         component: MyInvoice
+    },
+    {
+        path: '/my-profile',
+        title: 'My Profile',
+        component: MyProfile
     },
 ]
 
