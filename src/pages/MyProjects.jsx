@@ -33,104 +33,110 @@ export default function Summary() {
                         <div className={'flex flex-col gap-3'}>
                             <div className={'text-base sm:text-base md:text-xl font-bold'}>My Projects</div>
 
-                            <div className={'flex flex-wrap sm:flex-row md:flex-row justify-between gap-3'}>
-                                <div>
-                                    <div className="flex flex-wrap gap-3 items-center justify-between">
-                                        <div className="overflow-auto">
-                                            <TabsList className={'flex overflow-auto flex-wrap bg-[#F8F8F8] p-2 h-auto rounded-md'}>
-                                                <TabsTrigger
-                                                    value="all-projects"
-                                                    className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
-                                                >
-                                                    All Projects
-                                                </TabsTrigger>
-                                                <TabsTrigger
-                                                    value="active-projects"
-                                                    className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
-                                                >
-                                                    Active Projects
-                                                </TabsTrigger>
-                                                <TabsTrigger
-                                                    value="completed-closed"
-                                                    className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
-                                                >
-                                                    Completed & Closed
-                                                </TabsTrigger>
-                                                <TabsTrigger
-                                                    value="over-budget"
-                                                    className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
-                                                >
-                                                    Over Budget
-                                                </TabsTrigger>
-                                            </TabsList>
-
+                            <div className={'grid grid-cols-4 gap-3'}>
+                                <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
+                                    <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
+                                        <div
+                                            className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>Total
+                                            Hours
+                                        </div>
+                                        <div>
+                                            <div className={'text-base sm:text-base md:text-xl font-bold'}>162</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
+                                    <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
+                                        <div className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>
+                                            Active Projects
+                                        </div>
+                                        <div>
+                                            <div className={'text-base sm:text-base md:text-xl font-bold'}>03</div>
 
                                         </div>
                                     </div>
                                 </div>
-                                <div className="relative sm:block max-w-[500px] w-full">
-                                    <Search className="absolute left-3 top-5 transform -translate-y-1/2 text-[#7C7C7C]" size={20}/>
-                                    <Input
-                                        type="text"
-                                        placeholder={'Search Projects'}
-                                        className={`pl-10 pr-4 py-2 w-50 border-1 border-light rounded-xl focus-visible:ring-0 bg-white max-w-[500px] w-full h-10`}
-                                    />
+                                <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
+                                    <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
+                                        <div
+                                            className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>Completed
+                                            &
+                                            Closed
+                                        </div>
+                                        <div>
+                                            <div className={'text-base sm:text-base md:text-xl font-bold'}>14
+                                            </div>
 
-
+                                        </div>
+                                    </div>
                                 </div>
-
+                                <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
+                                    <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
+                                        <div
+                                            className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>Over
+                                            Budget
+                                        </div>
+                                        <div>
+                                            <div className={'text-base sm:text-base md:text-xl font-bold'}>1</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
+
 
                         </div>
                     </div>
                     <div className={'p-3 sm:p-3 md:p-5 bg-gray-50'}>
-                        <div className={'grid grid-cols-4 gap-3 mb-4'}>
-                            <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
-                                <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
-                                    <div
-                                        className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>Total
-                                        Hours
-                                    </div>
-                                    <div>
-                                        <div className={'text-base sm:text-base md:text-xl font-bold'}>162</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
-                                <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
-                                    <div className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>
-                                        Active Projects
-                                    </div>
-                                    <div>
-                                        <div className={'text-base sm:text-base md:text-xl font-bold'}>03</div>
+                        <div className={'flex flex-wrap sm:flex-row md:flex-row justify-between gap-3'}>
+                            <div>
+                                <div className="flex flex-wrap gap-3 items-center justify-between">
+                                    <div className="overflow-auto">
+                                        <TabsList
+                                            className={'flex overflow-auto flex-wrap bg-transparent p-2 h-auto rounded-md'}>
+                                            <TabsTrigger
+                                                value="all-projects"
+                                                className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
+                                            >
+                                                All Projects
+                                            </TabsTrigger>
+                                            <TabsTrigger
+                                                value="active-projects"
+                                                className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
+                                            >
+                                                Active Projects
+                                            </TabsTrigger>
+                                            <TabsTrigger
+                                                value="completed-closed"
+                                                className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
+                                            >
+                                                Completed & Closed
+                                            </TabsTrigger>
+                                            <TabsTrigger
+                                                value="over-budget"
+                                                className="data-[state=active]:bg-[#ffffff] data-[state=active]:shadow-none data-[state=active]:text-[#000000] data-[state=active]:font-semibold transition-all duration-200 text-[var(--light)] rounded-md px-3 cursor-pointer"
+                                            >
+                                                Over Budget
+                                            </TabsTrigger>
+                                        </TabsList>
+
 
                                     </div>
                                 </div>
                             </div>
-                            <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
-                                <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
-                                    <div
-                                        className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>Completed
-                                        &
-                                        Closed
-                                    </div>
-                                    <div>
-                                        <div className={'text-base sm:text-base md:text-xl font-bold'}>14
-                                        </div>
 
-                                    </div>
-                                </div>
+                            <div className="relative sm:block max-w-[500px] w-full">
+                                <Search className="absolute left-3 top-5 transform -translate-y-1/2 text-[#7C7C7C]"
+                                        size={20}/>
+                                <Input
+                                    type="text"
+                                    placeholder={'Search Projects'}
+                                    className={`pl-10 pr-4 py-2 w-50 border-1 border-light rounded-xl focus-visible:ring-0 bg-white max-w-[500px] w-full h-10`}
+                                />
+
+
                             </div>
-                            <div className={'col-span-4 sm:col-span-2 md:col-span-2 xl:col-span-1'}>
-                                <div className={'bg-white border-1 border-light p-4 rounded-xl'}>
-                                    <div className={'text-[var(--light-700)] uppercase font-medium text-base mb-4'}>Over
-                                        Budget
-                                    </div>
-                                    <div>
-                                        <div className={'text-base sm:text-base md:text-xl font-bold'}>1</div>
-                                    </div>
-                                </div>
-                            </div>
+
                         </div>
                         <TabsContent value="all-projects">
                             <div className={'grid grid-cols-1'}>
@@ -149,7 +155,8 @@ export default function Summary() {
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -157,14 +164,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#376BDD] px-3 py-1 items-center text-white font-medium mt-auto'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#E1E9F7] px-3 py-1 items-center text-[#376BDD] font-medium mt-auto'}>
                                                             Active
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -172,14 +180,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#16A34A] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[var(--success-light)] px-3 py-1 items-center text-[var(--success)] font-medium mt-auto whitespace-nowrap'}>
                                                             Completed & Closed
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -187,7 +196,7 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#EF4444] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#F7E7E8] px-3 py-1 items-center text-[#EF4444] font-medium mt-auto'}>
                                                             Over Budget
                                                         </div>
                                                     </TableCell>
@@ -210,7 +219,7 @@ export default function Summary() {
                                                         href="#"
                                                         className="px-3 py-2 flex items-center gap-1 text-sm border-0 hover:bg-[#F9FAFB]"
                                                     >
-                                                        ← Previous
+                                                        ← Previous1
                                                     </PaginationPrevious>
                                                 </PaginationItem>
 
@@ -314,16 +323,19 @@ export default function Summary() {
                                                             <linearGradient id="paint0_linear_8836_23427" x1="62.0542"
                                                                             y1="34.2302"
                                                                             x2="62.0542"
-                                                                            y2="-8.06603" gradientUnits="userSpaceOnUse">
+                                                                            y2="-8.06603"
+                                                                            gradientUnits="userSpaceOnUse">
                                                                 <stop stop-color="#DEDEDE" stop-opacity="0"/>
-                                                                <stop offset="1" stop-color="#636363" stop-opacity="0.3"/>
+                                                                <stop offset="1" stop-color="#636363"
+                                                                      stop-opacity="0.3"/>
                                                             </linearGradient>
                                                             <linearGradient id="paint1_linear_8836_23427" x1="56.7989"
                                                                             y1="70.0559"
                                                                             x2="56.7989"
                                                                             y2="58.0605" gradientUnits="userSpaceOnUse">
                                                                 <stop stop-color="white" stop-opacity="0"/>
-                                                                <stop offset="1" stop-color="#96A1C5" stop-opacity="0.373"/>
+                                                                <stop offset="1" stop-color="#96A1C5"
+                                                                      stop-opacity="0.373"/>
                                                             </linearGradient>
                                                             <linearGradient id="paint2_linear_8836_23427" x1="60"
                                                                             y1="73.4801"
@@ -331,7 +343,8 @@ export default function Summary() {
                                                                             y2="53.7814"
                                                                             gradientUnits="userSpaceOnUse">
                                                                 <stop stop-color="white" stop-opacity="0"/>
-                                                                <stop offset="1" stop-color="#3A3A3A" stop-opacity="0.15"/>
+                                                                <stop offset="1" stop-color="#3A3A3A"
+                                                                      stop-opacity="0.15"/>
                                                             </linearGradient>
                                                             <linearGradient id="paint3_linear_8836_23427" x1="39.114"
                                                                             y1="45.2495"
@@ -388,7 +401,8 @@ export default function Summary() {
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -396,14 +410,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#376BDD] px-3 py-1 items-center text-white font-medium mt-auto'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#E1E9F7] px-3 py-1 items-center text-[#376BDD] font-medium mt-auto'}>
                                                             Active
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -411,14 +426,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#376BDD] px-3 py-1 items-center text-white font-medium mt-auto'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#E1E9F7] px-3 py-1 items-center text-[#376BDD] font-medium mt-auto'}>
                                                             Active
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -426,7 +442,7 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#376BDD] px-3 py-1 items-center text-white font-medium mt-auto'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#E1E9F7] px-3 py-1 items-center text-[#376BDD] font-medium mt-auto'}>
                                                             Active
                                                         </div>
                                                     </TableCell>
@@ -542,7 +558,8 @@ export default function Summary() {
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -550,14 +567,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#16A34A] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[var(--success-light)] px-3 py-1 items-center text-[var(--success)] font-medium mt-auto whitespace-nowrap'}>
                                                             Completed & Closed
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -565,14 +583,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#16A34A] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[var(--success-light)] px-3 py-1 items-center text-[var(--success)] font-medium mt-auto whitespace-nowrap'}>
                                                             Completed & Closed
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -580,7 +599,7 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#16A34A] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[var(--success-light)] px-3 py-1 items-center text-[var(--success)] font-medium mt-auto whitespace-nowrap'}>
                                                             Completed & Closed
                                                         </div>
                                                     </TableCell>
@@ -696,7 +715,8 @@ export default function Summary() {
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -704,14 +724,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#EF4444] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#F7E7E8] px-3 py-1 items-center text-[#EF4444] font-medium mt-auto'}>
                                                             Over Budget
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -719,14 +740,15 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#EF4444] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#F7E7E8] px-3 py-1 items-center text-[#EF4444] font-medium mt-auto'}>
                                                             Over Budget
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>Sep 3, 2025</TableCell>
 
                                                 </TableRow>
-                                                <TableRow className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
+                                                <TableRow
+                                                    className={'font-medium hover:bg-[#F7F8FA] transition-colors'}>
                                                     <TableCell>Project Alpha</TableCell>
                                                     <TableCell>Main development project</TableCell>
                                                     <TableCell>800 hrs</TableCell>
@@ -734,7 +756,7 @@ export default function Summary() {
                                                     <TableCell>5%</TableCell>
                                                     <TableCell>
                                                         <div
-                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#EF4444] px-3 py-1 items-center text-white font-medium mt-auto whitespace-nowrap'}>
+                                                            className={'text-[12px] inline-flex gap-2 rounded-3xl bg-[#F7E7E8] px-3 py-1 items-center text-[#EF4444] font-medium mt-auto'}>
                                                             Over Budget
                                                         </div>
                                                     </TableCell>

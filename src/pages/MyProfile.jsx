@@ -19,24 +19,7 @@ export default function MyProfile() {
                     <div className={'text-base sm:text-base md:text-xl font-bold'}>My Profile</div>
                 </div>
             </div>
-            <Card className="w-full max-w-4xl mx-auto">
-                <CardHeader>
-                    <CardTitle>Project Hours</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="h-[300px]">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={data3} margin={{ top: 20, right: 20, left: 0, bottom: 20 }}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                <XAxis dataKey="name" />
-                                <YAxis />
-                                <Tooltip />
-                                <Bar dataKey="hours" fill="#4F46E5" radius={[4, 4, 0, 0]} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
-                </CardContent>
-            </Card>
+
             <div className={'flex justify-center bg-[var(--bg-light)] h-full'}>
                 <div className={'max-w-[670px] w-full'}>
                     <div className={'bg-gray-50'}>

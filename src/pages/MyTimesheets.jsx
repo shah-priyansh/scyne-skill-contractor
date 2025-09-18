@@ -85,7 +85,7 @@ export default function MyTimesheets() {
                                             </div>
 
                                             <div className={'grid gap-2 p-4'}>
-                                                <div className="space-y-2 text-sm">
+                                                {/*<div className="space-y-2 text-sm">
                                                     <div
                                                         className="flex items-center gap-2 text-xs bg-[#F3F4F6] py-2 px-3 rounded-md">
                                               <span className="font-bold">
@@ -114,12 +114,9 @@ export default function MyTimesheets() {
                                                         <span
                                                             className={'text-[var(--light-700)]'}>Ready for invoicing</span>
                                                     </div>
-                                                </div>
+                                                </div>*/}
                                                 <p className="text-sm  mt-1 text-white">
-                                                    Click on any time entry to edit, delete, or add more entries for
-                                                    that
-                                                    day and project. Editing submitted entries will reset them to draft
-                                                    status.
+                                                    Timesheets start in Draft where you can edit freely. Once submitted, they move to Pending Approval, where managers review them. You can still add or edit entries while pending, and updates will stay in pending status. After manager approval, the timesheet is locked and ready for invoicing.
                                                 </p>
                                             </div>
 
